@@ -1,0 +1,26 @@
+const express = require("express")
+
+const app = express()
+
+// age aap chahte ho node req.body ka data pade toh aapko 
+// app.use le andr express.json() likhna pdega
+app.use(express.json())
+
+const notes = []
+    
+    app.post("/notes", (req, res)=> {
+
+        console.log(req.body)
+
+        notes.push(req.body)
+
+        res.send("Note Created")
+    })
+
+    app.get("/notes", (req, res)=> {
+        res.send(notes);
+    })
+
+app.listen(3000, ()=> {
+    console.log("Server is running on port 3000")
+})
